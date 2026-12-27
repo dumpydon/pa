@@ -131,7 +131,7 @@ export const projects: Project[] = [
       "Customer-feedback decision engine built on TypeSafe's Jev API, turning unstructured reviews into typed decisions with calibrated confidence, then applying deterministic gates and rules to surface actionable signals.",
     technologies: ["Python", "FastAPI", "React", "TypeScript", "TypeSafe · Jev API"],
     repositoryUrl: "https://github.com/dumpydon/jevon",
-    liveUrl: null, // JEVON_LIVE_URL_PLACEHOLDER: replace null with the real production URL.
+    liveUrl: "https://jevon.dumpydon.workers.dev/",
     // TypeSafe's live desktop-panel/label token: rgb(243, 134, 161), typesafe.ai.
     accent: "#F386A1",
     media: {

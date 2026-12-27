@@ -20,30 +20,21 @@ blocked or the API fails, the number stays hidden rather than showing fake data.
 
 ## Local development
 
-```sh
-npx wrangler d1 migrations apply pa-visitors --local
-npm run dev
-```
+Run `npm run dev` and open [localhost:3000](http://localhost:3000/).
+On loopback, the [route](../app/api/visitors/route.ts) keeps hashes in memory
+for the life of the server process. This also applies to a loopback preview.
+To check the SQL schema separately, run
+`npx wrangler d1 migrations apply pa-visitors --local`.
 
-Next development and Wrangler preview use local D1 storage under `.wrangler/`.
-Local checks never modify the production count. The database key and SQL
-trigger atomically deduplicate IDs; the registration and total read run in a
-single D1 transaction.
+## Production
 
-## Production preparation (do this before publishing the feature)
+The `piyush-agarwal-portfolio` Worker binds `VISITORS_DB` to its own `pa-visitors` D1 database.
+The [initial migration](../migrations/visitors/0001_unique_visitors.sql) sets up
+the unique key, the aggregate row and the insert trigger. Each registration
+batches an insert and a read of the total in one transaction.
 
-The Cloudflare login must have D1 write permission. The existing Worker remains
-`piyush-agarwal-portfolio`; no new Worker or production URL is needed.
-
-1. Run `npx wrangler d1 list` and check whether `pa-visitors` already exists.
-2. If absent, create it: `npx wrangler d1 create pa-visitors`.
-3. Set the resulting `database_id` on the `VISITORS_DB` binding in
-   `wrangler.jsonc`. Do not use a different project's database.
-4. Apply the schema: `npx wrangler d1 migrations apply pa-visitors --remote`.
-5. Publish the portfolio using its existing GitHub/Cloudflare workflow only
-   when requested. Deploying the app alone does not apply SQL migrations.
-
-The binding currently has no placeholder UUID. Wrangler supports local use
-without a resource ID and can provision a missing resource on deployment, but
-explicit creation and migration above avoids an uninitialized production DB.
-Do not reset, delete or reseed the production database on later deployments.
+Add schema changes as new files in `migrations/visitors/`. Test them locally
+first. With D1 write access on the production account, review pending changes
+using `npx wrangler d1 migrations list pa-visitors --remote` and apply them
+with `npx wrangler d1 migrations apply pa-visitors --remote` before deploying
+code that needs the new schema. The app deployment itself leaves D1 data intact.

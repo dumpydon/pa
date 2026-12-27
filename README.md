@@ -1,45 +1,59 @@
-[![Piyush Agarwal · Software Engineer in New Delhi, India · Open the portfolio](docs/assets/portfolio.svg)](https://piyush-agarwal-portfolio.dumpydon.workers.dev/)
+[![Piyush Agarwal, Software Engineer. Open the live portfolio.](docs/assets/home.jpg)](https://piyush-agarwal-portfolio.dumpydon.workers.dev/)
 
 <p align="center">
-  <strong><a href="https://piyush-agarwal-portfolio.dumpydon.workers.dev/#top">Live portfolio ↗</a></strong>
-  &nbsp; · &nbsp; <a href="https://piyush-agarwal-portfolio.dumpydon.workers.dev/#projects">Projects</a>
-  &nbsp; · &nbsp; <a href="https://github.com/dumpydon/ResumeCV">Résumé</a> <a href="https://github.com/dumpydon/ResumeCV/raw/refs/heads/main/Piyush_Agarwal_AI_NLP_CV.pdf">(PDF)</a>
+  <strong><a href="https://piyush-agarwal-portfolio.dumpydon.workers.dev/">Visit the portfolio ↗</a></strong>
+  &nbsp; · &nbsp; <a href="https://piyush-agarwal-portfolio.dumpydon.workers.dev/#projects">Explore projects</a>
+  &nbsp; · &nbsp; <a href="https://github.com/dumpydon/ResumeCV">Résumé</a>
   &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/piyushagarwaliitd/">LinkedIn</a>
-  &nbsp; · &nbsp; <a href="https://github.com/dumpydon">GitHub</a>
   &nbsp; · &nbsp; <a href="mailto:apiyush171@gmail.com">Email</a>
 </p>
 
-I’m Piyush. I build AI agents, interactive simulators, and tools for macOS and Chrome. For a quick tour, ask [WoiseX100](https://voice100x.dumpydon.workers.dev/) *“How does TraceLens investigate a failed deployment?”* You can also open any [project card](https://piyush-agarwal-portfolio.dumpydon.workers.dev/#projects) and select **Behind the Build** for my engineering notes.
+I’m Piyush, a software engineer in New Delhi. I build tools that help people investigate incidents, explore algorithms, and get work done on a Mac. This portfolio brings together ten projects and the engineering decisions behind them.
 
-## Web apps and interactive labs
+## A walk through PathForge
 
-| Live project | Source and demos |
-| :--- | :--- |
-| **[TraceLens ↗](https://tracelens-seven.vercel.app)**<br>Trace a service failure through logs and deployments, then inspect the evidence. | [Code](https://github.com/dumpydon/TraceLens) |
-| **[PathForge ↗](https://pathforge.dumpydon.workers.dev)**<br>Draw a maze and compare how A\* and Dijkstra explore it. | [Code](https://github.com/dumpydon/PathForge) |
-| **[Jevon ↗](https://jevon.dumpydon.workers.dev/)**<br>See which signals in a customer review trigger an escalation. | [Code](https://github.com/dumpydon/jevon) |
-| **[LimitX ↗](https://limitx.dumpydon.workers.dev/)**<br>Replay a simulated order book to see how an exchange breaks a price tie. | [Code](https://github.com/dumpydon/limitx) · [Video](https://piyush-agarwal-portfolio.dumpydon.workers.dev/projects/limitx/market-lab-loop.mp4) |
-| **[DayPilot ↗](https://daypilot.dumpydon.workers.dev/)**<br>Review an agent’s plan and approve changes across connected apps. | [Code](https://github.com/dumpydon/daypilot) · [Video](https://piyush-agarwal-portfolio.dumpydon.workers.dev/projects/daypilot/workflow-loop.mp4) |
-| **[LeetVis ↗](https://leetvis.vercel.app)**<br>Find gaps in your LeetCode practice by topic and problem rating. | [Code](https://github.com/dumpydon/LeetVis) |
-| **[WoiseX100 ↗](https://voice100x.dumpydon.workers.dev/)**<br>Interview an AI agent about my work by voice or text. | [Code](https://github.com/dumpydon/WoiseX100) |
+[Draw a maze](https://pathforge.dumpydon.workers.dev/), add a few expensive tiles, and watch A\* and Dijkstra search the same grid. How do you replay a search at a different speed without changing its result?
 
-## Mac apps and Chrome extension
+On the [portfolio](https://piyush-agarwal-portfolio.dumpydon.workers.dev/#projects), open **PathForge → Behind the Build** to see how I separated the search algorithm from the animation. Every project has its own notes on what worked, what broke, and what I’d change.
 
-| Download or install | Source and demos |
-| :--- | :--- |
-| **[Vigil for Mac ↗](https://vigil.dumpydon.workers.dev/)**<br>Log job applications from the menu bar and track your daily goal. | [Code](https://github.com/dumpydon/vigil) · [Demo](https://piyush-agarwal-portfolio.dumpydon.workers.dev/projects/vigil/app-demo.mp4) |
-| **[Glee for Mac ↗](https://glee.dumpydon.workers.dev/)**<br>Keep your Mac awake through long builds, downloads, and agent runs. | [Code](https://github.com/dumpydon/glee) · [Film](https://piyush-agarwal-portfolio.dumpydon.workers.dev/projects/glee/launch-film.mp4) |
-| **[Cue for Mac ↗](https://cue.dumpydon.workers.dev/)**<br>Ask an AI model about your screen, live transcript, and notes. | [Code](https://github.com/dumpydon/cue) · [Film](https://piyush-agarwal-portfolio.dumpydon.workers.dev/projects/cue/launch-film.mp4) |
-| **[EZEapply for Chrome ↗](https://github.com/dumpydon/EZEapply#install)**<br>Autofill job applications, draft answers with AI, and track confirmed submissions. | [Code](https://github.com/dumpydon/EZEapply) · [ZIP](https://github.com/dumpydon/EZEapply/releases/latest/download/EZEapply.zip) |
+<p align="center">
+  <a href="docs/assets/pathforge.jpg"><img src="docs/assets/pathforge.jpg" width="49%" alt="PathForge card with a route traced across a weighted grid"></a>
+  <a href="docs/assets/engineering-notes.jpg"><img src="docs/assets/engineering-notes.jpg" width="49%" alt="PathForge engineering notes on deterministic playback and large grids"></a>
+</p>
+
+## Selected work
+
+| Project | Try it | Source |
+| :--- | :--- | :--- |
+| **[TraceLens](https://tracelens-seven.vercel.app/)** | Trace a failure from a deployment to the log lines that explain it. | [Code](https://github.com/dumpydon/TraceLens) |
+| **[PathForge](https://pathforge.dumpydon.workers.dev/)** | Compare four search algorithms on terrain you design. | [Code](https://github.com/dumpydon/PathForge) |
+| **[Jevon](https://jevon.dumpydon.workers.dev/)** | Inspect which phrases in a customer review trigger an escalation. | [Code](https://github.com/dumpydon/jevon) |
+| **[LimitX](https://limitx.dumpydon.workers.dev/)** | Replay a simulated order book and see which order wins a price tie. | [Code](https://github.com/dumpydon/limitx) |
+| **[DayPilot](https://daypilot.dumpydon.workers.dev/)** | Review an agent’s proposed changes across apps before approving them. | [Code](https://github.com/dumpydon/daypilot) |
+| **[LeetVis](https://leetvis.vercel.app/)** | Find gaps in LeetCode practice by topic and difficulty. | [Code](https://github.com/dumpydon/LeetVis) |
+| **[Vigil](https://vigil.dumpydon.workers.dev/)** | Log job applications from the Mac menu bar and track a daily goal. | [Code](https://github.com/dumpydon/vigil) |
+| **[Glee](https://glee.dumpydon.workers.dev/)** | Keep a Mac awake for a long build or download. | [Code](https://github.com/dumpydon/glee) |
+| **[Cue](https://cue.dumpydon.workers.dev/)** | Ask a question about a screen, live transcript, or notes on macOS. | [Code](https://github.com/dumpydon/cue) |
+| **[WoiseX100](https://voice100x.dumpydon.workers.dev/)** | Interview a voice agent about my work by speaking or typing. | [Code](https://github.com/dumpydon/WoiseX100) |
 
 ## Inside the portfolio
 
-This **Next.js** portfolio uses **React** and **TypeScript**. OpenNext packages it for **Cloudflare Workers**.
-
-The [project stack](components/ProjectStack.tsx) uses a small scroll buffer to keep titles from flickering when you change direction. Each card’s [glow](docs/project-stack-rendering.md) comes from a pre-rendered image, and [videos](components/ProjectVideo.tsx) pause when the next card covers them. The [film player](components/ProjectFilm.tsx) starts muted and respects reduced motion.
+**Pull the bulb** in the upper right to switch themes. The reveal follows the moving glass, even if you release the cord mid-swing. You can also click the bulb or focus it and press Enter or Space.
 
 <details>
-<summary><strong>Run the portfolio locally</strong></summary>
+<summary>Preview the light theme</summary>
+
+[![Piyush Agarwal’s homepage in light mode](docs/assets/light.jpg)](https://piyush-agarwal-portfolio.dumpydon.workers.dev/)
+
+</details>
+
+- **[Light and motion](components/scene/)** — A WebGL2 shader moves the colored field against the scroll direction behind fixed glass ribs. CSS supplies the fallback. Reduced motion turns off the pendulum, smooth scrolling, animated field, and circular reveal.
+- **[Project cards](docs/project-stack-rendering.md)** — Each card uses a pair of glow textures. A small scroll buffer keeps the active glow stable when you reverse direction. Covered videos pause.
+- **[Visitor count](docs/visitor-counter.md)** — Cloudflare D1 stores hashes of random browser IDs. The footer counts distinct browser IDs without storing IP addresses in D1.
+
+The background, reverse scroll, and hanging light draw inspiration from [Shashank’s portfolio](https://shashankdev03.me/), adapted with permission.
+
+## Run locally
 
 Use Node.js 22 or newer and npm.
 
@@ -50,16 +64,19 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). For a local Cloudflare preview, run `npm run preview`.
+Open [localhost:3000](http://localhost:3000/). Local visits stay in memory. Edit [profile links](data/profile.ts) and [project entries](data/projects.ts) to update the content.
 
-- Edit [profile links](data/profile.ts) or [project cards](data/projects.ts). Images and videos live in [public/projects](public/projects/).
-- When you add a new accent color, run `node scripts/generate-project-glows.mjs` to generate both theme variants.
-- Run `npm run typecheck`, `npm run lint`, and `npm run build` to check changes.
+## Deployment
 
-</details>
+**[piyush-agarwal-portfolio.dumpydon.workers.dev](https://piyush-agarwal-portfolio.dumpydon.workers.dev/)** runs on Cloudflare Workers. [OpenNext](open-next.config.ts) bundles the Next.js application, and [Wrangler](wrangler.jsonc) binds the static assets and the `pa-visitors` database to the `piyush-agarwal-portfolio` Worker.
 
-## Get in touch
+From a clean checkout of `main`, an authorized maintainer can verify and publish a release with the following commands. Review [pending database migrations](docs/visitor-counter.md#production) first if the schema changed.
 
-I’m open to software engineering, systems, and AI opportunities. [Email me](mailto:apiyush171@gmail.com) · [Open Gmail](https://mail.google.com/mail/?view=cm&fs=1&to=apiyush171%40gmail.com) · [Portfolio contact](https://piyush-agarwal-portfolio.dumpydon.workers.dev/#footer)
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm run deploy
+```
 
-[GitHub](https://github.com/dumpydon) · [LinkedIn](https://www.linkedin.com/in/piyushagarwaliitd/) · [LeetCode](https://leetcode.com/u/DumpyDon/) · [Codeforces](https://codeforces.com/profile/dumpydon) · [CLIST](https://clist.by/coder/dumpydon/)
+The deploy script builds and publishes the Worker. For a local production build without publishing, run `npm run build` followed by `npm start`. For a fork, change the Worker name and D1 database in [wrangler.jsonc](wrangler.jsonc). Set `NEXT_PUBLIC_SITE_URL` in your build environment using [.env.example](.env.example) as a guide.

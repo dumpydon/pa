@@ -57,6 +57,7 @@ export function ProjectModal({ project, onClose }: { project: Project; onClose: 
   return (
     <dialog
       ref={dialogRef}
+      data-lenis-prevent=""
       className={`project-dialog${closing ? " is-closing" : ""}`}
       aria-labelledby={`${project.slug}-modal-title`}
       onCancel={(event) => { event.preventDefault(); requestClose(); }}

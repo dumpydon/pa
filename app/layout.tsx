@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import "./scene.css";
 
 const description =
   "Software Engineer building evidence-grounded incident tooling, algorithm visualizations, and LeetCode practice intelligence.";
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://piyushagarwal.workers.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://piyush-agarwal-portfolio.dumpydon.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
     description,
     type: "website",
     siteName: "Piyush Agarwal",
+    url: siteUrl,
   },
   twitter: {
     card: "summary_large_image",
@@ -37,22 +40,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark light",
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#08090d" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f7fa" },
-  ],
+  themeColor: "#030303",
 };
 
 const themeScript = `
   (() => {
-    try {
-      const saved = localStorage.getItem('pa-theme');
-      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    } catch (_) {
-      document.documentElement.dataset.theme = 'dark';
-    }
+    let theme = 'dark';
+    try { if (localStorage.getItem('pa-theme') === 'light') theme = 'light'; } catch {}
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#030303' : '#f6f7f9');
   })();
 `;
 
