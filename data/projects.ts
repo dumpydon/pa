@@ -7,10 +7,10 @@ export type BuildInsight = {
 
 export type Project = {
   number: string;
-  slug: "tracelens" | "pathforge" | "jevon" | "limitx" | "daypilot" | "leetvis" | "vigil" | "glee" | "cue" | "woisex100";
+  slug: "tracelens" | "pathforge" | "jevon" | "limitx" | "daypilot" | "leetvis" | "vigil" | "glee" | "cue" | "woisex100" | "ezeapply";
   title: string;
   iconSrc?: string;
-  platform?: "macOS";
+  platform?: "macOS" | "Chrome extension";
   category: string;
   description: string;
   technologies: string[];
@@ -27,7 +27,13 @@ export type Project = {
     fit?: "contain";
     width?: number;
     height?: number;
-    film?: { duration: string; note: string };
+    film?: {
+      duration: string;
+      note: string;
+      label?: string;
+      hasAudio?: boolean;
+      captionsSrc?: string;
+    };
   };
   behindTheBuild: BuildInsight[];
 };
@@ -508,6 +514,64 @@ export const projects: Project[] = [
         icon: "arrow",
         title: "What you would improve next",
         body: "Broaden real-device dictation checks across browsers, accents, permission changes, and interrupted replies. Review the speech adapter's replacement before its configured cutoff, preserving explicit provider choice and grounding evaluations rather than silently changing paid models.",
+      },
+    ],
+  },
+  {
+    number: "11",
+    slug: "ezeapply",
+    title: "EZEapply",
+    iconSrc: "/projects/ezeapply/mark.svg",
+    platform: "Chrome extension",
+    category: "Job-application workspace",
+    description:
+      "Reuse saved answers across job forms in Chrome. Draft replies with your own AI provider, review and submit each application yourself, then track confirmed submissions.",
+    technologies: ["TypeScript", "Manifest V3", "Chrome APIs", "IndexedDB", "BYOK AI"],
+    repositoryUrl: "https://github.com/dumpydon/EZEapply",
+    liveUrl: "https://github.com/dumpydon/EZEapply#install",
+    liveLabel: "Download & install",
+    cardLink: { label: "Download & install", href: "https://github.com/dumpydon/EZEapply#install" },
+    accent: "#34D399",
+    media: {
+      src: "/projects/ezeapply/install-poster.png",
+      videoSrc: "/projects/ezeapply/install-film.mp4",
+      alt: "An illustrated guide to extracting the EZEapply ZIP, loading the extension in Chrome’s Developer mode, and opening it on a job form",
+      position: "center",
+      fit: "contain",
+      width: 1920,
+      height: 1440,
+      film: {
+        label: "Install guide",
+        duration: "30 seconds",
+        note: "Chrome 120+ · Extract the ZIP before choosing Load unpacked.",
+        hasAudio: false,
+        captionsSrc: "/projects/ezeapply/install-transcript.vtt",
+      },
+    },
+    behindTheBuild: [
+      {
+        number: "01",
+        icon: "tool",
+        title: "Hardest technical problem",
+        body: "Matching a question's meaning across inconsistent labels, units, dropdowns, radios, frames, and open web components. The fill engine preserves existing answers and handles newly revealed form steps without treating every page as a job application.",
+      },
+      {
+        number: "02",
+        icon: "branch",
+        title: "Important engineering decision",
+        body: "Saved answers are matched locally. The background worker contacts your chosen AI provider only when you ask for a draft. The tracker waits for confirmation that the employer received your application.",
+      },
+      {
+        number: "03",
+        icon: "warning",
+        title: "Important privacy boundary",
+        body: "Chrome stores your profile, résumé, answers, and application history locally. When you choose Generate, EZEapply sends the context you enabled to your AI provider. API keys stay in a separate IndexedDB store and are excluded from exports.",
+      },
+      {
+        number: "04",
+        icon: "arrow",
+        title: "What you would improve next",
+        body: "Expand real-employer form and accessibility checks, especially bespoke widgets, upload acceptance, and ambiguous submission confirmations. Preserve the verified ZIP, source inventory, and checksum workflow while exploring a reviewed Chrome Web Store release.",
       },
     ],
   },

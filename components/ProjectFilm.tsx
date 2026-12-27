@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import type { Project } from "@/data/projects";
 import { Fullscreen, Pause, Play, Replay, Volume } from "./Icons";
 import styles from "./ProjectFilm.module.css";
@@ -9,18 +9,29 @@ import { prepareVideo } from "./prepareVideo";
 
 type WebKitVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
 
-/** An interactive launch film, separate from the existing decorative card videos. */
+/** An interactive project film, separate from the existing decorative card videos. */
 export function ProjectFilm({ project }: { project: Project }) {
   const { media, title, iconSrc } = project;
   const playerRef = useRef<HTMLSpanElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const captionsRef = useRef<HTMLTrackElement>(null);
   const pausedByUser = useRef(false);
   const automaticPlayback = useRef(false);
   const id = useId();
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [fullscreen, setFullscreen] = useState(false);
+  const [captions, setCaptions] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const filmLabel = media.film?.label ?? "Launch film";
+  const filmName = `${title} ${filmLabel.toLowerCase()}`;
+  const hasAudio = media.film?.hasAudio !== false;
+  const ratio = media.width && media.height ? media.width / media.height : 16 / 9;
+  // Narrower films retain their complete frame without making the desktop card taller.
+  const filmStyle = ratio < 1.5 ? {
+    "--film-aspect-ratio": `${media.width} / ${media.height}`,
+    "--film-max-width": `${27 * ratio}rem`,
+  } as CSSProperties : undefined;
 
   useEffect(() => {
     const player = playerRef.current;
@@ -148,11 +159,11 @@ export function ProjectFilm({ project }: { project: Project }) {
   }
 
   return (
-    <span ref={playerRef} className={styles.shell} role="group" aria-label={`${title} launch film player`}>
+    <span ref={playerRef} className={styles.shell} style={filmStyle} role="group" aria-label={`${filmName} player`}>
       <span className={styles.heading}>
         {iconSrc ? <Image src={iconSrc} alt="" width={24} height={24} /> : null}
         <strong>{title}</strong>
-        <span>Launch film</span>
+        <span>{filmLabel}</span>
         <span className={styles.duration}>{media.film?.duration}</span>
       </span>
       <span className={styles.stage}>
@@ -167,7 +178,7 @@ export function ProjectFilm({ project }: { project: Project }) {
           muted={muted}
           playsInline
           controls
-          aria-label={`${title} launch film`}
+          aria-label={filmName}
           aria-describedby={`${id}-description`}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
@@ -175,23 +186,30 @@ export function ProjectFilm({ project }: { project: Project }) {
           onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
           onError={() => setMessage("The film couldn’t load. Open the original film directly.")}
         >
-          <a href={media.videoSrc}>Open the {title} launch film</a>
+          {media.film?.captionsSrc ? <track ref={captionsRef} kind="captions" src={media.film.captionsSrc} srcLang="en" label="English" /> : null}
+          <a href={media.videoSrc}>Open the {filmName}</a>
         </video>
         <span className={`${styles.controls} ${styles.tools}`}>
-          <button type="button" aria-label={`${muted ? "Unmute" : "Mute"} ${title} launch film`} aria-controls={`${id}-video`} title={muted ? "Turn sound on" : "Mute sound"} onClick={() => { if (videoRef.current) videoRef.current.muted = !videoRef.current.muted; }}>
+          {hasAudio ? <button type="button" aria-label={`${muted ? "Unmute" : "Mute"} ${filmName}`} aria-controls={`${id}-video`} title={muted ? "Turn sound on" : "Mute sound"} onClick={() => { if (videoRef.current) videoRef.current.muted = !videoRef.current.muted; }}>
             <Volume muted={muted} />
-          </button>
-          <button type="button" aria-label={`${fullscreen ? "Exit full screen for" : "Show"} ${title} launch film${fullscreen ? "" : " full screen"}`} aria-controls={`${id}-video`} title={fullscreen ? "Exit full screen" : "Full screen"} onClick={() => void toggleFullscreen()}>
+          </button> : null}
+          {media.film?.captionsSrc ? <button className={styles.captions} type="button" aria-label={`English captions for ${filmName}`} aria-pressed={captions} aria-controls={`${id}-video`} title={captions ? "Hide captions" : "Show captions"} onClick={() => {
+            const track = captionsRef.current?.track;
+            if (!track) return;
+            track.mode = captions ? "hidden" : "showing";
+            setCaptions(!captions);
+          }}>CC</button> : null}
+          <button type="button" aria-label={`${fullscreen ? "Exit full screen for" : "Show"} ${filmName}${fullscreen ? "" : " full screen"}`} aria-controls={`${id}-video`} title={fullscreen ? "Exit full screen" : "Full screen"} onClick={() => void toggleFullscreen()}>
             <Fullscreen />
           </button>
         </span>
         <span className={`${styles.controls} ${styles.playback}`}>
-          <button type="button" aria-label={`Restart ${title} launch film`} aria-controls={`${id}-video`} title="Replay from the beginning" onClick={() => void play(true)}><Replay /></button>
-          <button type="button" aria-label={`${playing ? "Pause" : "Play"} ${title} launch film`} aria-controls={`${id}-video`} title={playing ? "Pause" : "Play"} onClick={togglePlayback}>{playing ? <Pause /> : <Play />}</button>
+          <button type="button" aria-label={`Restart ${filmName}`} aria-controls={`${id}-video`} title="Replay from the beginning" onClick={() => void play(true)}><Replay /></button>
+          <button type="button" aria-label={`${playing ? "Pause" : "Play"} ${filmName}`} aria-controls={`${id}-video`} title={playing ? "Pause" : "Play"} onClick={togglePlayback}>{playing ? <Pause /> : <Play />}</button>
         </span>
       </span>
       <span className={styles.note}>{media.film?.note}</span>
-      <span className="sr-only" id={`${id}-description`}>{media.alt}. Sound is muted initially; use the sound button to listen to the original soundtrack.</span>
+      <span className="sr-only" id={`${id}-description`}>{media.alt}. {hasAudio ? "Sound starts muted. Use the sound button to listen." : "This illustrated walkthrough has no audio. English captions are available."}</span>
       {message ? <span className={styles.message} role="status">{message} <a href={media.videoSrc} target="_blank" rel="noopener noreferrer">Open film ↗</a></span> : null}
     </span>
   );

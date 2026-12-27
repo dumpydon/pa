@@ -3,6 +3,8 @@
   z-index: 3;
   display: block;
   width: 100%;
+  max-width: var(--film-max-width, 100%);
+  margin-inline: auto;
   min-width: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--card-accent) 20%, var(--line));
@@ -31,7 +33,7 @@
 .heading > span { color: var(--text-soft); font-size: .75rem; }
 .heading .duration { margin-left: auto; padding: .2rem .55rem; border: 1px solid color-mix(in srgb, var(--card-accent) 22%, var(--line)); border-radius: 999px; font-family: "Geist Mono", monospace; font-size: .62rem; white-space: nowrap; }
 .stage { position: relative; display: block; background: #080a08; }
-.stage video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.stage video { display: block; width: 100%; height: auto; aspect-ratio: var(--film-aspect-ratio, 16 / 9); object-fit: contain; }
 .controls { position: absolute; z-index: 2; bottom: 1rem; display: none; align-items: center; gap: .5rem; }
 .shell[data-enhanced="true"] .controls { display: flex; }
 .tools { left: 1rem; }
@@ -40,6 +42,14 @@
 .playback button { width: 3.25rem; height: 3.25rem; }
 .controls button:hover { background: #38383b; border-color: #ffffff50; }
 .controls button:focus-visible { outline: 3px solid var(--card-accent); outline-offset: 3px; }
+.controls .captions { font-family: "Geist Mono", monospace; font-size: .75rem; font-weight: 600; }
+.captions[aria-pressed="true"] { color: var(--card-accent); border-color: var(--card-accent); }
+/* Keep the guide's lower-third instructions and captions clear of the controls. */
+.stage:has(.captions) { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+.stage:has(.captions) video { grid-column: 1 / -1; position: relative; min-height: 0; }
+.stage:has(.captions) .controls { position: static; margin: .5rem .65rem; }
+.stage:has(.captions) .playback { justify-content: flex-end; }
+.stage:has(.captions) button { width: 2.75rem; height: 2.75rem; }
 .controls svg { width: 1.25rem; height: 1.25rem; }
 .playback svg { width: 1.4rem; height: 1.4rem; }
 .note { display: block; padding: .7rem .9rem; color: var(--text-soft); font-size: .65rem; line-height: 1.5; text-align: center; }
@@ -47,11 +57,12 @@
 .message a { color: var(--foreground); text-decoration: underline; text-underline-offset: 3px; }
 .message a:focus-visible { outline: 2px solid var(--card-accent); outline-offset: 3px; }
 
-.shell:fullscreen { display: flex; flex-direction: column; width: 100%; height: 100%; border: 0; border-radius: 0; background: #080a08; color: #fff; }
+.shell:fullscreen { display: flex; flex-direction: column; width: 100%; max-width: none; height: 100%; margin: 0; border: 0; border-radius: 0; background: #080a08; color: #fff; }
 .shell:fullscreen .heading { flex: none; background: #101510; color: #fff; border-color: #ffffff18; }
 .shell:fullscreen .heading > span, .shell:fullscreen .note { color: #b5bdb0; }
 .shell:fullscreen .stage { flex: 1; min-height: 0; }
 .shell:fullscreen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.shell:fullscreen .stage:has(.captions) video { position: relative; }
 .shell:fullscreen .note { flex: none; }
 
 @media (max-width: 600px) {

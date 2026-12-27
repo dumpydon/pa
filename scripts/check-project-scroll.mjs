@@ -53,7 +53,9 @@ try {
         }
         if (frame === 120) {
           positions.push(...cards.map(({ card }) => card.getBoundingClientRect().top));
-          if (Array.from(document.querySelectorAll(".project-step video")).some(video => !video.paused)) {
+          // The last card is still visible at release. Its install film can play.
+          const hidden = cards.slice(0, -1).flatMap(({ card }) => Array.from(card.querySelectorAll("video")));
+          if (hidden.some(video => !video.paused)) {
             throw new Error("A hidden player was still running at the footer");
           }
         }

@@ -1,6 +1,7 @@
 import type { Project } from "@/data/projects";
 import Image from "next/image";
 import { ArrowUpRight, Branch, Tool, Warning } from "./Icons";
+import { ProjectPlatformBadge } from "./ProjectPlatformBadge";
 
 const icons = { tool: Tool, branch: Branch, warning: Warning, arrow: ArrowUpRight };
 
@@ -13,6 +14,7 @@ export function BehindTheBuild({ project }: { project: Project }) {
           <h2 className={project.iconSrc ? "project-title-with-icon" : undefined}>
             {project.iconSrc ? <Image className="project-title-icon" src={project.iconSrc} alt="" aria-hidden="true" width={64} height={64} /> : null}
             {project.title}
+            {project.platform === "Chrome extension" ? <ProjectPlatformBadge platform={project.platform} /> : null}
           </h2>
         </div>
         <p>The decisions, constraints, and next steps that shaped the work.</p>

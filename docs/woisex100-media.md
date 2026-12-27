@@ -1,6 +1,6 @@
 # WoiseX100 portfolio card
 
-WoiseX100 is project 10, immediately after Cue and last in the stack. It reuses
+WoiseX100 is project 10, between Cue and EZEapply. It reuses
 the existing card, overview, build-insight tabs, external shortcut, and cached
 glow system. No other project record or scroll/playback behavior changes.
 

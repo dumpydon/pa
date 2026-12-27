@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Code, External } from "./Icons";
 import { ProjectVideo } from "./ProjectVideo";
 import { ProjectFilm } from "./ProjectFilm";
+import { ProjectPlatformBadge } from "./ProjectPlatformBadge";
 
 export function ProjectOverview({ project }: { project: Project }) {
   return (
@@ -30,6 +31,7 @@ export function ProjectOverview({ project }: { project: Project }) {
           <h2 className={project.iconSrc ? "project-title-with-icon" : undefined}>
             {project.iconSrc ? <Image className="project-title-icon" src={project.iconSrc} alt="" aria-hidden="true" width={64} height={64} /> : null}
             {project.title}
+            {project.platform === "Chrome extension" ? <ProjectPlatformBadge platform={project.platform} /> : null}
           </h2>
           <p className="modal-description">{project.description}</p>
         </div>

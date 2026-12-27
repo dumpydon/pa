@@ -8,7 +8,7 @@
   &nbsp; · &nbsp; <a href="mailto:apiyush171@gmail.com">Email</a>
 </p>
 
-I’m Piyush, a software engineer in New Delhi. I build tools that help people investigate incidents, explore algorithms, and get work done on a Mac. This portfolio brings together ten projects and the engineering decisions behind them.
+I’m Piyush, a software engineer in New Delhi. I build tools that help people investigate incidents, explore algorithms, and get work done on a Mac. This portfolio brings together eleven projects and the engineering decisions behind them.
 
 ## A walk through PathForge
 
@@ -35,6 +35,7 @@ On the [portfolio](https://piyush-agarwal-portfolio.dumpydon.workers.dev/#projec
 | **[Glee](https://glee.dumpydon.workers.dev/)** | Keep a Mac awake for a long build or download. | [Code](https://github.com/dumpydon/glee) |
 | **[Cue](https://cue.dumpydon.workers.dev/)** | Ask a question about a screen, live transcript, or notes on macOS. | [Code](https://github.com/dumpydon/cue) |
 | **[WoiseX100](https://voice100x.dumpydon.workers.dev/)** | Interview a voice agent about my work by speaking or typing. | [Code](https://github.com/dumpydon/WoiseX100) |
+| **[EZEapply](https://github.com/dumpydon/EZEapply#install)** | Reuse saved answers, fill job forms, and track confirmed applications in Chrome. | [Code](https://github.com/dumpydon/EZEapply) |
 
 ## Inside the portfolio
 

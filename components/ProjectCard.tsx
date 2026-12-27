@@ -1,7 +1,8 @@
 import type { CSSProperties, MouseEventHandler } from "react";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-import { Apple, ArrowUpRight } from "./Icons";
+import { ArrowUpRight } from "./Icons";
+import { ProjectPlatformBadge } from "./ProjectPlatformBadge";
 import { ProjectVideo } from "./ProjectVideo";
 import { ProjectFilm } from "./ProjectFilm";
 import { projectGlowStyle } from "./projectGlow";
@@ -70,7 +71,7 @@ export function ProjectCard({ project, index, onOpen }: Props) {
               <span>{project.title}</span>
               <span aria-hidden="true" data-label={project.title} />
             </span>
-            {project.platform === "macOS" ? <span className="project-platform-badge"><Apple /><span>macOS</span></span> : null}
+            <ProjectPlatformBadge platform={project.platform} />
           </span>
           <span className="project-description">{project.description}</span>
         </span>

@@ -26,13 +26,16 @@ export function ProjectStack() {
     let cardHeight = 0;
     let stickyTop = 0;
     let line = 0;
+    let stackTopAtEnd = 0;
     let previousTop: number | undefined;
     let resumeTimer = 0;
 
     const measure = () => {
       // The grid gives every row the same height, including the gap. Measure
       // when sizes change, never from an animating poster or a pinned offset.
-      rowHeight = stack.getBoundingClientRect().height / steps.length;
+      const bounds = stack.getBoundingClientRect();
+      rowHeight = bounds.height / steps.length;
+      stackTopAtEnd = bounds.top + window.scrollY + window.innerHeight - document.documentElement.scrollHeight;
       cardHeight = cards[0].getBoundingClientRect().height;
       films.forEach((film, i) => {
         if (film) mediaInsets[i] = film.getBoundingClientRect().top - cards[i].getBoundingClientRect().top;
@@ -79,7 +82,12 @@ export function ProjectStack() {
       const buffer = 16;
       while (next + 1 < steps.length && start + (next + 1) * rowHeight <= line - buffer) next++;
       while (next >= 0 && start + next * rowHeight > line + buffer) next--;
-      if (start + (steps.length - 1) * rowHeight + cardHeight <= stickyTop) next = -1;
+      const last = steps.length - 1;
+      const lastTop = start + last * rowHeight;
+      if (lastTop + cardHeight <= stickyTop) next = -1;
+      // On tall windows the last card may never reach the usual handoff line.
+      const endBuffer = highlighted === last ? buffer * 3 : buffer;
+      if (start <= stackTopAtEnd + endBuffer && lastTop >= stickyTop && lastTop + cardHeight <= window.innerHeight) next = last;
       if (next === highlighted) return;
 
       if (highlighted >= 0) delete steps[highlighted].dataset.highlighted;
